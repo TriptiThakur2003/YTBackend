@@ -4,6 +4,7 @@ import testRoutes from "./routes/testRoutes.js";
 import errorHandler from "./middlewares/errorMiddleware.js"; 
 import channelRoutes from "./routes/channelRoutes.js"; 
 import videoRoutes from "./routes/videoRoutes.js"; 
+import commentRoutes from "./routes/commentRoutes.js";
 
 const app = express();
 
@@ -13,6 +14,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api", testRoutes);
 app.use("/api/channels", channelRoutes);
 app.use("/api/videos", videoRoutes);
+app.use("/api/comments", commentRoutes);
 
 // ❗ MUST BE LAST
 app.use(errorHandler);
