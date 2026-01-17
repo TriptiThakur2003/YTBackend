@@ -4,7 +4,7 @@ import {
   getVideoById,
   createVideo,
   updateVideo,
-  deleteVideo,
+  deleteVideo, 
 } from "../controllers/videoController.js";
 
 import { protect } from "../middlewares/authMiddleware.js";
@@ -16,5 +16,6 @@ router.get("/:id", getVideoById);
 router.post("/", protect, createVideo);
 router.put("/:id", protect, updateVideo);
 router.delete("/:id", protect, deleteVideo);
+// router.get("/", getVideosByCategory);  
 
 export default router;

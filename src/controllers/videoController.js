@@ -4,11 +4,34 @@ import Channel from "../models/Channel.js";
 /**
  * GET ALL VIDEOS
  */
+// export const getAllVideos = async (req, res, next) => {
+//   try {
+//     const videos = await Video.find()
+//       .populate("channel", "channelName")
+//       .populate("owner", "username");
+
+//     res.status(200).json({
+//       success: true,
+//       count: videos.length,
+//       data: videos,
+//     });
+//   } catch (error) {
+//     next(error);
+//   }
+// };
+
 export const getAllVideos = async (req, res, next) => {
   try {
-    const videos = await Video.find()
+    const { category } = req.query;
+
+    const filter = category
+      ? { category: new RegExp(`^${category}$`, "i") }
+      : {};
+
+    const videos = await Video.find(filter)
       .populate("channel", "channelName")
-      .populate("owner", "username");
+      .populate("owner", "username")
+      .sort({ createdAt: -1 });
 
     res.status(200).json({
       success: true,
@@ -19,6 +42,7 @@ export const getAllVideos = async (req, res, next) => {
     next(error);
   }
 };
+
 
 export const getVideoById = async (req, res, next) => {
   try {
@@ -71,7 +95,9 @@ export const createVideo = async (req, res, next) => {
     });
 
     // Push video into channel
-    channel.videos.push(video._id);
+    channel.videos.push(video._id); 
+    channel.videos = channel.videos || [];  
+
     await channel.save();
 
     res.status(201).json({
@@ -138,3 +164,23 @@ export const deleteVideo = async (req, res, next) => {
     next(error);
   }
 };
+
+// export const getVideosByCategory = async (req, res, next) => {
+//   try {
+//     const { category } = req.query; // e.g., /api/videos?category=Education
+//     const filter = category ? { category } : {};
+//     console.log(category)
+//     const videos = await Video.find(filter)
+//       .populate("channel", "channelName")
+//       .populate("owner", "username");
+
+//     res.status(200).json({
+//       success: true,
+//       count: videos.length,
+//       data: videos,
+//     });
+//   } catch (error) {
+//     next(error);
+//   }
+// };
+
