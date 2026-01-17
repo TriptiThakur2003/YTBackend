@@ -25,12 +25,12 @@ const channelSchema = new mongoose.Schema(
       type: Number,
       default: 0,
     },
-    // videos: [
-    //   {
-    //     type: mongoose.Schema.Types.ObjectId,
-    //     ref: "Video",
-    //   },
-    // ],
+    videos: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Video",
+      },
+    ],
   },
   { timestamps: true }
 );
