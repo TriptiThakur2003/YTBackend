@@ -5,8 +5,14 @@ import errorHandler from "./middlewares/errorMiddleware.js";
 import channelRoutes from "./routes/channelRoutes.js"; 
 import videoRoutes from "./routes/videoRoutes.js"; 
 import commentRoutes from "./routes/commentRoutes.js";
+import cors from "cors";
 
 const app = express();
+
+app.use(cors({
+  origin: "http://localhost:5173", // frontend URL
+  credentials: true, // if you use cookies / auth
+}));
 
 app.use(express.json());
 

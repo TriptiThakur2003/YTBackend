@@ -20,8 +20,8 @@ const seedVideos = async () => {
       {
         title: "React Hooks Explained",
         description: "Beginner friendly",
-        videoUrl: "https://youtube.com/react-hooks",
-        thumbnail: "https://img.com/react.jpg",
+        videoUrl: `<iframe width="560" height="315" src="https://www.youtube.com/embed/DdFgUUNLEnI?si=0Kw2T7g-ZqlSkEwG" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`,
+        thumbnail: "https://www.pexels.com/photo/darling-riva-27678227/",
         category: "Frontend",
         owner: user._id,
         channel: channel._id,
@@ -29,8 +29,8 @@ const seedVideos = async () => {
       {
         title: "Node.js Crash Course",
         description: "Backend tutorial",
-        videoUrl: "https://youtube.com/node-crash",
-        thumbnail: "https://img.com/node.jpg",
+        videoUrl: `<iframe width="560" height="315" src="https://www.youtube.com/embed/WAqmN3BhIA0?si=9920kPEnkCLyio2u" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`,
+        thumbnail: "https://www.pexels.com/photo/dream-27796994/",
         category: "Backend",
         owner: user._id,
         channel: channel._id,

@@ -22,11 +22,19 @@ import Channel from "../models/Channel.js";
 
 export const getAllVideos = async (req, res, next) => {
   try {
-    const { category } = req.query;
+    const { category, search } = req.query;
 
-    const filter = category
-      ? { category: new RegExp(`^${category}$`, "i") }
-      : {};
+    let filter = {};
+
+    // Category filter
+    if (category && category !== "All") {
+      filter.category = new RegExp(`^${category}$`, "i");
+    }
+
+    // Search by title
+    if (search) {
+      filter.title = { $regex: search, $options: "i" }; // case-insensitive
+    }
 
     const videos = await Video.find(filter)
       .populate("channel", "channelName")
@@ -42,7 +50,6 @@ export const getAllVideos = async (req, res, next) => {
     next(error);
   }
 };
-
 
 export const getVideoById = async (req, res, next) => {
   try {
