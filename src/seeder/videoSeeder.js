@@ -15,7 +15,7 @@ const seedVideos = async () => {
     const user = await User.findOne();
     const channel = await Channel.findOne({ owner: user._id });
 
-    // 2️⃣ Sample data
+    //  Sample data
     const videos = [
       {
         title: "Rudra Hridaya – The Heart of Shiva | Rare Vedic Upanishad Stotra",
