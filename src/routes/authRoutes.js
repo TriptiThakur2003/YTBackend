@@ -1,6 +1,5 @@
 import express from "express"; // Express framework for routing
-import { registerUser, loginUser } from "../controllers/authController.js"; // Auth controller methods
-import { protect } from "../middlewares/authMiddleware.js"; // Auth middleware (optional use)
+import { registerUser, loginUser } from "../controllers/authController.js"; // Auth controller methods 
 
 const router = express.Router(); // Initialize router instance
 

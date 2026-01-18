@@ -1,6 +1,5 @@
 import express from "express"; // Express framework
-import authRoutes from "./routes/authRoutes.js"; // Auth related routes
-import testRoutes from "./routes/testRoutes.js"; // Test routes
+import authRoutes from "./routes/authRoutes.js"; // Auth related routes 
 import errorHandler from "./middlewares/errorMiddleware.js"; // Global error handler
 import channelRoutes from "./routes/channelRoutes.js"; // Channel APIs
 import videoRoutes from "./routes/videoRoutes.js"; // Video APIs
@@ -19,8 +18,7 @@ app.use(cors({
 app.use(express.json());
 
 // Route mappings
-app.use("/api/auth", authRoutes); // Auth endpoints
-app.use("/api", testRoutes); // Test endpoints
+app.use("/api/auth", authRoutes); // Auth endpoints 
 app.use("/api/channels", channelRoutes); // Channel endpoints
 app.use("/api/videos", videoRoutes); // Video endpoints
 app.use("/api/comments", commentRoutes); // Comment endpoints
