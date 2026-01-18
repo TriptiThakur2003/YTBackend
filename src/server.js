@@ -2,22 +2,15 @@ import dotenv from "dotenv";
 import app from "./app.js";
 import connectDB from "./config/db.js";
 import path from "path"; 
-
-/**
- * Load environment variables
- */
-// dotenv.config();
+ 
+//  * Load environment variables 
 
 dotenv.config({ path: path.resolve("./.env") });
-
-/**
- * Define PORT
- */
+ 
+//  * Define PORT 
 const PORT = process.env.PORT || 5000;
-
-/**
- * Start server
- */
+ 
+//  * Start server 
 connectDB();
 
 app.listen(PORT, () => {

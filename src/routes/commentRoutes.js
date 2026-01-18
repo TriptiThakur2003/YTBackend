@@ -1,4 +1,4 @@
-import express from "express";
+import express from "express"; // Express router
 import {
   addComment,
   getCommentsByVideo,
@@ -6,20 +6,20 @@ import {
   deleteComment,
 } from "../controllers/commentController.js";
 
-import { protect } from "../middlewares/authMiddleware.js";
+import { protect } from "../middlewares/authMiddleware.js"; // Auth middleware
 
-const router = express.Router();
+const router = express.Router(); // Comment router
 
-// Add comment
+// Post a new comment on a video
 router.post("/:videoId", protect, addComment);
 
-// Get comments for a video
+// Get all comments related to a video
 router.get("/:videoId", getCommentsByVideo);
 
-// Edit comment
+// Update comment text (comment owner only)
 router.put("/edit/:id", protect, updateComment);
 
-// Delete comment
+// Remove a comment permanently
 router.delete("/delete/:id", protect, deleteComment);
 
-export default router;
+export default router; // Export comment routes

@@ -6,6 +6,7 @@ import {
   isValidUsername,
 } from "../utils/validators.js";
 
+// register function to register the user with the required input details
 export const registerUser = async (req, res, next) => {
   try {
     const { username, email, password } = req.body;
@@ -57,10 +58,11 @@ export const registerUser = async (req, res, next) => {
   }
 };
  
+// login user - to login the existing user 
 export const loginUser = async (req, res, next) => {
   try {
     const { email, password } = req.body;
-
+    // validation of feild exist
     if (!email || !password) {
       res.status(400);
       throw new Error("Email and password are required");
@@ -71,6 +73,7 @@ export const loginUser = async (req, res, next) => {
       throw new Error("Invalid email format");
     }
 
+    // await to find if user exist
     const user = await User.findOne({ email });
 
     if (!user || !(await user.matchPassword(password))) {
@@ -78,6 +81,7 @@ export const loginUser = async (req, res, next) => {
       throw new Error("Invalid email or password");
     }
 
+    // if exist the return with success and user required details
     res.status(200).json({
       success: true,
       message: "Login successful",
@@ -87,6 +91,7 @@ export const loginUser = async (req, res, next) => {
         email: user.email,
         avatar: user.avatar,
         token: generateToken(user._id),
+        channelId: user.channels.length > 0 ? user.channels[0] : null
       },
     });
   } catch (error) {

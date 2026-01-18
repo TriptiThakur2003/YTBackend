@@ -2,6 +2,7 @@
 
 import mongoose from "mongoose";
 
+// connecting databse using the mongodb uri from the env -- i have used mongodb atlas 
 const connectDB = async () => { 
 
   try {

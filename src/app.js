@@ -1,30 +1,31 @@
-import express from "express";
-import authRoutes from "./routes/authRoutes.js";
-import testRoutes from "./routes/testRoutes.js";
-import errorHandler from "./middlewares/errorMiddleware.js"; 
-import channelRoutes from "./routes/channelRoutes.js"; 
-import videoRoutes from "./routes/videoRoutes.js"; 
-import commentRoutes from "./routes/commentRoutes.js";
-import cors from "cors";
+import express from "express"; // Express framework
+import authRoutes from "./routes/authRoutes.js"; // Auth related routes
+import testRoutes from "./routes/testRoutes.js"; // Test routes
+import errorHandler from "./middlewares/errorMiddleware.js"; // Global error handler
+import channelRoutes from "./routes/channelRoutes.js"; // Channel APIs
+import videoRoutes from "./routes/videoRoutes.js"; // Video APIs
+import commentRoutes from "./routes/commentRoutes.js"; // Comment APIs
+import cors from "cors"; // CORS middleware
 
-const app = express();
+const app = express(); // Initialize express app
 
+// Enable CORS for frontend connection
 app.use(cors({
-  origin: "http://localhost:5173", // frontend URL
-  credentials: true, // if you use cookies / auth
+  origin: "http://localhost:5173", // Frontend URL
+  credentials: true, // Allow credentials if needed
 }));
 
+// Parse incoming JSON data
 app.use(express.json());
 
-app.use("/api/auth", authRoutes);
-app.use("/api", testRoutes);
-app.use("/api/channels", channelRoutes);
-app.use("/api/videos", videoRoutes);
-app.use("/api/comments", commentRoutes);
+// Route mappings
+app.use("/api/auth", authRoutes); // Auth endpoints
+app.use("/api", testRoutes); // Test endpoints
+app.use("/api/channels", channelRoutes); // Channel endpoints
+app.use("/api/videos", videoRoutes); // Video endpoints
+app.use("/api/comments", commentRoutes); // Comment endpoints
 
-// ❗ MUST BE LAST
+// ❗ Error handler should always be last
 app.use(errorHandler);
 
-export default app;
-
-// Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5NmI5ZDM2MjYwZmMxMzU0ZWM3ZGI2ZCIsImlhdCI6MTc2ODY2MjEyMSwiZXhwIjoxNzY5MjY2OTIxfQ.1MH5OZq4tfpy1JlUaGcNvzZWZB6-VG8-cbKRRXlRAag
+export default app; // Export app instance

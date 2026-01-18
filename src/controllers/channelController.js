@@ -1,9 +1,7 @@
 import Channel from "../models/Channel.js";
 import User from "../models/User.js";
 
-/**
- * CREATE CHANNEL (1 user → 1 channel)
- */
+// /  CREATE CHANNEL (1 user → 1 channel) 
 export const createChannel = async (req, res, next) => {
   try {
     const { channelName, description } = req.body;
@@ -31,6 +29,8 @@ export const createChannel = async (req, res, next) => {
       channelName,
       description,
       owner: req.user.id,
+      channelBanner:
+        "https://images.pexels.com/photos/33440278/pexels-photo-33440278.jpeg",
     });
 
     // Link channel to user
@@ -46,6 +46,8 @@ export const createChannel = async (req, res, next) => {
     next(error);
   }
 };
+
+// get chennel with the id provided by the frontend 
 export const getChannelById = async (req, res, next) => {
   try {
     const channel = await Channel.findById(req.params.id)
@@ -55,7 +57,7 @@ export const getChannelById = async (req, res, next) => {
       res.status(404);
       throw new Error("Channel not found");
     }
-
+    // if channel exist then return with success and channel details
     res.status(200).json({
       success: true,
       data: {

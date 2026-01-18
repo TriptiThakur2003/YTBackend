@@ -1,17 +1,13 @@
-import express from "express";
-import { registerUser, loginUser } from "../controllers/authController.js";
-import {protect} from "../middlewares/authMiddleware.js"
+import express from "express"; // Express framework for routing
+import { registerUser, loginUser } from "../controllers/authController.js"; // Auth controller methods
+import { protect } from "../middlewares/authMiddleware.js"; // Auth middleware (optional use)
 
-const router = express.Router();
+const router = express.Router(); // Initialize router instance
 
-// Register user
+// Route to register a new user
 router.post("/register", registerUser);
+
+// Route to login existing user
 router.post("/login", loginUser);
 
-router.get("/me", protect, (req, res) => {
-  res.json({
-    success: true,
-    user: req.user,
-  });
-});
-export default router;
+export default router; // Export auth routes
